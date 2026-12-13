@@ -63,11 +63,11 @@ class StateList{
     for(let i=0; i<this.row; i++){
       for(let j=0; j<this.col; j++){
         if(this.members[i][j]){
-          seed += 1 << (i*this.row + j);
+          seed += 1 << this.calcNumber(i,j);
         }
       }
     }
-    return;
+    return seed;
 
   }
 
@@ -224,8 +224,8 @@ function Game(){
 
     // reset len
     const nextLen = new Len(
-      Number(e.target.col.value),
-      Number(e.target.row.value)
+      Number(e.target.row.value),
+      Number(e.target.col.value)
     )
     setLen(nextLen);
 
